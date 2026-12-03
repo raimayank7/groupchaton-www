@@ -18,6 +18,7 @@ import content.disclaimer as disclaimer
 import content.terms      as terms
 import content.privacy    as privacy
 import content.contact    as contact
+import content.about      as about
 
 # ---------------------------------------------------------------------------
 # Output directories
@@ -35,6 +36,7 @@ PAGES = [
     ("terms-of-use.html", terms),
     ("privacy-policy.html", privacy),
     ("contact-us.html", contact),
+    ("about-us.html", about),
 ]
 
 for filename, mod in PAGES:
@@ -86,6 +88,7 @@ URLS = [
     ("/p/terms-of-use.html",     "yearly", "0.3"),
     ("/p/disclaimer.html",       "yearly", "0.3"),
     ("/p/contact-us.html",       "monthly","0.5"),
+    ("/p/about-us.html",         "yearly", "0.4"),
 ]
 
 lines = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -138,3 +141,22 @@ except Exception as e:
     print(f"  SKIP   old novel redirects ({e})")
 
 print("\nBuild complete.")
+
+# Old Blogger addresses of the hub that are not novel pages (audit 3 Dec 2026: they answered 404)
+def _gone(rel, to, what):
+    f = os.path.join(DOCS, rel)
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    t = _h.escape(to, quote=True)
+    with open(f, "w", encoding="utf-8", newline="\n") as o:
+        o.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>This page has moved</title>'
+                f'<link rel="canonical" href="{t}"><meta name="robots" content="noindex">'
+                f'<meta http-equiv="refresh" content="0; url={t}"><script>location.replace({json.dumps(to)}+location.hash)</script>'
+                f'</head><body><p>{what}: <a href="{t}">{t}</a></p></body></html>\n')
+
+for rel, to, what in (
+        ("search/label/Novel/index.html", NOVEL + "/", "The novels are now in the reading app"),
+        ("search/label/Novels/index.html", NOVEL + "/", "The novels are now in the reading app"),
+        ("p/donations.html", "https://ko-fi.com/Q5Q71K1J5K", "You can support GroupChatOn on Ko-fi"),
+        ("p/comment-policy.html", "https://help.groupchaton.com/comment-rules/", "The comment rules are now on the Help site")):
+    _gone(rel, to, what)
+print("  built  old-address pages for label/donations/comment-policy")

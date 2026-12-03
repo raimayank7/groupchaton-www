@@ -39,7 +39,11 @@ transform:translateY(-1px);text-decoration:none}
 border-radius:8px;border:1px solid var(--bd2);background:transparent;cursor:pointer;\
 color:var(--tx2);transition:color .18s,background .18s,border-color .18s;flex-shrink:0}
 #tbtn:hover{color:var(--tx);background:var(--sf2)}
-@media(max-width:680px){.hdr-nav{display:none}}
+@media(max-width:680px){.hdr-nav{display:none}}\
+footer .copy{margin:14px 0 4px}footer .cred{margin:0}\
+:root[data-theme="light"] .hdr-nav a{color:color-mix(in srgb,rgb(var(--c)) 62%,#000)}\
+:root:not([data-theme="light"]) .hdr-nav a{color:color-mix(in srgb,rgb(var(--c)) 55%,#fff)}\
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .hdr-nav a{color:color-mix(in srgb,rgb(var(--c)) 62%,#000)}}
 .wrap{max-width:760px;margin:0 auto;padding:48px 24px 80px}
 h1{font-size:1.9rem;font-weight:800;margin-bottom:8px}
 .updated{font-size:.85rem;color:var(--tx2);margin-bottom:40px}
@@ -116,6 +120,7 @@ _FOOTER_ENTRIES = [
     ("terms",       "/p/terms-of-use.html",       "Terms of Use"),
     ("disclaimer",  "/p/disclaimer.html",         "Disclaimer"),
     ("contact",     "/p/contact-us.html",         "Contact"),
+    ("about",       "/p/about-us.html",           "About us"),
 ]
 
 
@@ -142,7 +147,11 @@ def page_footer(omit=""):
         f'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="{d}"/></svg></a>'
         for n, k, lab, h, d in _SOCIAL
     )
-    return f"<footer>\n  {sep.join(links)}\n  <div class=\"soc\"><b>Follow us</b> {soc}</div>\n</footer>"
+    return (f"<footer>\n  {sep.join(links)}\n  <div class=\"soc\"><b>Follow us</b> {soc}</div>\n"
+            "  <p class=\"copy\">&copy; <span data-year></span> GroupChatOn. All rights reserved.</p>\n"
+            "  <p class=\"cred\"><span data-ns-credit></span></p>\n</footer>\n"
+            "<script>document.querySelectorAll('[data-year]').forEach(function(n){n.textContent=new Date().getFullYear()})</script>\n"
+            "<script defer src=\"https://assets.niveshsahayak.in/assets/credit.js\"></script>")
 
 
 def page_shell(title, desc, canonical, extra_css="", body="",
@@ -160,6 +169,10 @@ def page_shell(title, desc, canonical, extra_css="", body="",
         f"<title>{title}</title>\n"
         f'<meta name="description" content="{desc}">\n'
         f'<link rel="canonical" href="{CANONICAL_BASE}{canonical}">\n'
+        f'<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">\n'
+        f'<meta property="og:url" content="{CANONICAL_BASE}{canonical}"><meta property="og:type" content="website">\n'
+        '<meta property="og:image" content="https://assets.groupchaton.com/assets/brand/share-card.png">\n'
+        '<link rel="apple-touch-icon" href="https://assets.groupchaton.com/assets/brand/apple-touch-icon.png">\n'
         f'<link rel="icon" type="image/png" href="{BRAND}/favicon.png">\n'
         '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
         f'<link rel="stylesheet" href="{FONTS_URL}">\n'

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GroupChatOn – Free Tools, Novels, WhatsApp Groups &amp; More</title>
-<meta name="description" content="GroupChatOn is a family of six free services: 609 online tools, free Korean web novels, a WhatsApp group directory, help guides, office templates, and secure peer-to-peer file transfer.">
+<meta name="description" content="GroupChatOn: six free services in one place. 600+ online tools, Korean web novels, WhatsApp groups, help guides, office templates and private file transfer.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://www.groupchaton.com/">
 <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://assets.groupchaton.com/assets/brand/share-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="https://assets.groupchaton.com/assets/brand/favicon.png">
-<link rel="apple-touch-icon" href="https://assets.groupchaton.com/assets/brand/app-maskable-512.png">
+<link rel="apple-touch-icon" href="https://assets.groupchaton.com/assets/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -531,10 +531,24 @@ details.fq[open] .fa{transform:rotate(180deg);stroke:var(--gco)}
   .svc-chips{gap:8px}
   .svc-chip{min-height:72px;font-size:.8rem}
 }
+/* Audit 3 Dec 2026 */
+/* an Auto ad Google could not fill leaves an invisible frame over links: hide it; ad frames never scroll the page sideways */
+ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
+html{overflow-x:clip}
+/* brand-coloured words: lighter on the dark page, darker on the light page, so they are easy to read (WCAG AA) */
+.hdr-nav a,.svc-chip,.sc-link,.sc-domain,.sc-tag{color:color-mix(in srgb,rgb(var(--c,var(--acc))) 55%,#fff)}
+.sc-domain,.sc-tag,.sc-link{color:color-mix(in srgb,rgb(var(--acc)) 55%,#fff)}
+:root[data-theme="light"] .hdr-nav a,:root[data-theme="light"] .svc-chip{color:color-mix(in srgb,rgb(var(--c)) 62%,#000)}
+:root[data-theme="light"] .sc-domain,:root[data-theme="light"] .sc-tag,:root[data-theme="light"] .sc-link{color:color-mix(in srgb,rgb(var(--acc)) 62%,#000)}
+.sc-domain{opacity:1}
+.btn-green{background:#2C7A34}
+/* small labels at least 12 px */
+.sc-tag,.ce-tag{font-size:.75rem}
+.svc-chip,.stat-l{font-size:max(.75rem,12px)}
 </style>
 </head>
 <body>
-<script>(function(){var t=localStorage.getItem('gco-theme');if(t)document.documentElement.setAttribute('data-theme',t)})();</script>
+<script>(function(){var t=localStorage.getItem('gco-theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'');if(t)document.documentElement.setAttribute('data-theme',t)})();</script>
 
 <!-- HEADER -->
 <header class="hdr">
@@ -565,7 +579,7 @@ details.fq[open] .fa{transform:rotate(180deg);stroke:var(--gco)}
     <div class="hero-blob hero-blob-b"></div>
   </div>
   <div class="hero-inner">
-    <div class="hero-pill"><span></span>Free · No login · Works offline</div>
+    <div class="hero-pill"><span></span>Free · No login · Tools work offline</div>
     <h1>Everything you need,<br><em>one place to start</em></h1>
     <p class="hero-sub">GroupChatOn is a family of six free services built for everyday use — from 609 online tools to Korean web novels, WhatsApp groups, office kits, and instant file transfer.</p>
     <div class="cta-row">
@@ -584,7 +598,7 @@ details.fq[open] .fa{transform:rotate(180deg);stroke:var(--gco)}
     </div>
     <div class="stat-row">
       <div class="stat"><div class="stat-n">609</div><div class="stat-l">Online tools</div></div>
-      <div class="stat"><div class="stat-n">2,400+</div><div class="stat-l">WhatsApp groups</div></div>
+      <div class="stat"><div class="stat-n">4,000+</div><div class="stat-l">WhatsApp groups</div></div>
       <div class="stat"><div class="stat-n">867</div><div class="stat-l">Help articles</div></div>
       <div class="stat"><div class="stat-n">24</div><div class="stat-l">Indian languages</div></div>
     </div>
@@ -661,7 +675,7 @@ details.fq[open] .fa{transform:rotate(180deg);stroke:var(--gco)}
             </div>
             <span class="sc-tag">Groups</span>
           </div>
-          <p class="sc-desc">A directory of 2,400+ WhatsApp groups and channels across categories, languages, and regions — with instant search, one-tap join, and safety tips on every group page. Links are added by group owners, so check a group before you share personal details; anyone can report a link, and listings that get repeated reports are taken down for review. Submit your own group in under a minute with no account needed.</p>
+          <p class="sc-desc">A directory of 4,000+ WhatsApp groups and channels across categories, languages, and regions — with instant search, one-tap join, and safety tips on every group page. Links are added by group owners, so check a group before you share personal details; anyone can report a link, and listings that get repeated reports are taken down for review. Submit your own group in under a minute with no account needed.</p>
           <a href="https://share.groupchaton.com/" class="sc-link">
             Find groups
             <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -871,7 +885,7 @@ details.fq[open] .fa{transform:rotate(180deg);stroke:var(--gco)}
       <h4>Explore</h4>
       <a href="https://infinity.groupchaton.com/search?q=calculator">Calculators</a>
       <a href="https://infinity.groupchaton.com/search?q=converter">Converters</a>
-      <a href="https://share.groupchaton.com/explore/">Browse Groups</a>
+      <a href="https://share.groupchaton.com/categories/">Browse Groups</a>
       <a href="https://toolkit.groupchaton.com/#kits">Office Kits</a>
       <a href="https://help.groupchaton.com/topics/whatsapp/">WhatsApp Help</a>
     </div>
@@ -881,6 +895,7 @@ details.fq[open] .fa{transform:rotate(180deg);stroke:var(--gco)}
       <a href="https://www.groupchaton.com/p/terms-of-use.html">Terms of Use</a>
       <a href="https://www.groupchaton.com/p/disclaimer.html">Disclaimer</a>
       <a href="https://www.groupchaton.com/p/contact-us.html">Contact Us</a>
+      <a href="https://www.groupchaton.com/p/about-us.html">About Us</a>
     </div>
   </div>
   <div class="ft-bot">
@@ -920,7 +935,7 @@ details.fq[open] .fa{transform:rotate(180deg);stroke:var(--gco)}
       lts.forEach(function(e){e.style.display='none'});
     }
   }
-  applyTheme(localStorage.getItem('gco-theme')||'dark');
+  applyTheme(localStorage.getItem('gco-theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));   // a first visit follows the device
   tbtn.addEventListener('click',function(){
     var n = html.getAttribute('data-theme')==='light'?'dark':'light';
     applyTheme(n); localStorage.setItem('gco-theme',n);
