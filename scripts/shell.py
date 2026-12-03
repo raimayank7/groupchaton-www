@@ -41,9 +41,11 @@ color:var(--tx2);transition:color .18s,background .18s,border-color .18s;flex-sh
 #tbtn:hover{color:var(--tx);background:var(--sf2)}
 @media(max-width:680px){.hdr-nav{display:none}}\
 footer .copy{margin:14px 0 4px}footer .cred{margin:0}\
-:root[data-theme="light"] .hdr-nav a{color:color-mix(in srgb,rgb(var(--c)) 62%,#000)}\
+:root[data-theme="light"] .wrap a{color:#2c7a34}\
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .wrap a{color:#2c7a34}}\
+:root[data-theme="light"] .hdr-nav a{color:color-mix(in srgb,rgb(var(--c)) 50%,#000)}\
 :root:not([data-theme="light"]) .hdr-nav a{color:color-mix(in srgb,rgb(var(--c)) 55%,#fff)}\
-@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .hdr-nav a{color:color-mix(in srgb,rgb(var(--c)) 62%,#000)}}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .hdr-nav a{color:color-mix(in srgb,rgb(var(--c)) 50%,#000)}}
 .wrap{max-width:760px;margin:0 auto;padding:48px 24px 80px}
 h1{font-size:1.9rem;font-weight:800;margin-bottom:8px}
 .updated{font-size:.85rem;color:var(--tx2);margin-bottom:40px}

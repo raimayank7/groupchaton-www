@@ -538,8 +538,15 @@ html{overflow-x:clip}
 /* brand-coloured words: lighter on the dark page, darker on the light page, so they are easy to read (WCAG AA) */
 .hdr-nav a,.svc-chip,.sc-link,.sc-domain,.sc-tag{color:color-mix(in srgb,rgb(var(--c,var(--acc))) 55%,#fff)}
 .sc-domain,.sc-tag,.sc-link{color:color-mix(in srgb,rgb(var(--acc)) 55%,#fff)}
-:root[data-theme="light"] .hdr-nav a,:root[data-theme="light"] .svc-chip{color:color-mix(in srgb,rgb(var(--c)) 62%,#000)}
-:root[data-theme="light"] .sc-domain,:root[data-theme="light"] .sc-tag,:root[data-theme="light"] .sc-link{color:color-mix(in srgb,rgb(var(--acc)) 62%,#000)}
+:root[data-theme="light"] .hdr-nav a,:root[data-theme="light"] .svc-chip{color:color-mix(in srgb,rgb(var(--c)) 50%,#000)}
+:root[data-theme="light"] .sc-domain,:root[data-theme="light"] .sc-tag,:root[data-theme="light"] .sc-link{color:color-mix(in srgb,rgb(var(--acc)) 50%,#000)}
+.spon-body small{color:var(--tx2)}
+/* dates and small grey text were below 4.5:1 */
+:root{--tx2:#9d9d9d;--tx3:#8c8c8c}
+:root[data-theme="light"]{--tx2:#4d4d4d;--tx3:#666666}
+.ce-svc{color:color-mix(in srgb,rgb(var(--c)) 55%,#fff)}
+:root[data-theme="light"] .hero-pill{color:#2c7a34}
+:root[data-theme="light"] .ce-svc{color:color-mix(in srgb,rgb(var(--c)) 50%,#000)}
 .sc-domain{opacity:1}
 .btn-green{background:#2C7A34}
 /* small labels at least 12 px */
@@ -1020,7 +1027,7 @@ html{overflow-x:clip}
           '<div class="ce-dot" style="background:rgb('+e.color+')"></div>'+
           '<div>'+
             '<div class="ce-meta">'+
-              '<span class="ce-svc" style="color:rgb('+e.color+')">'+e.service+'</span>'+
+              '<span class="ce-svc" style="--c:'+e.color+'">'+e.service+'</span>'+
               '<span class="ce-date">'+fmtDate(e.date)+'</span>'+
               '<span class="ce-tag">'+e.tag+'</span>'+
             '</div>'+
